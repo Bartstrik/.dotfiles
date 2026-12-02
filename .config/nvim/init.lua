@@ -91,6 +91,7 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 -- NOTE: user defined changes start here
+vim.opt.guicursor = "i:ver100-blinkon500-blinkoff500,r:hor100-blinkon500-blinkoff500"
 vim.opt["tabstop"] = 4
 vim.opt["shiftwidth"] = 4
 vim.keymap.set("n", "<leader>c", "<cmd>LspClangdSwitchSourceHeader<CR>")
@@ -98,10 +99,10 @@ vim.keymap.set("v", "<leader>p", '"_dp')
 vim.keymap.set("v", "<leader>P", '"_dP')
 
 -- Lets me use Ctrl + hjkl to move in insert mode
-vim.keymap.set("i", "<C-h>", "<C-o>h")
-vim.keymap.set("i", "<C-j>", "<C-o>j")
-vim.keymap.set("i", "<C-k>", "<C-o>k")
-vim.keymap.set("i", "<C-l>", "<C-o>l")
+vim.keymap.set("i", "<C-h>", "<LEFT>")
+vim.keymap.set("i", "<C-j>", "<DOWN>")
+vim.keymap.set("i", "<C-k>", "<UP>")
+vim.keymap.set("i", "<C-l>", "<RIGHT>")
 
 -- let h and l (and arrow keys) wrap to the previous and next lines.
 vim.opt.whichwrap = "<,>,[,],h,l"
@@ -295,6 +296,7 @@ rtp:prepend(lazypath)
 require("lazy").setup({
 	-- NOTE: Plugins can be added via a link or github org/name. To run setup automatically, use `opts = {}`
 	{ "NMAC427/guess-indent.nvim", opts = {} },
+	{ "mg979/vim-visual-multi" },
 	{ "ThePrimeagen/vim-be-good" },
 	{
 		"nvim-mini/mini.icons",
